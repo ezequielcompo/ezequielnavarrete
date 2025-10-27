@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Works – Ezequiel Navarrete</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Reset y tipografía */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    
+    /* Black & white base with green highlights */
+    :root{
+        --bg-dark: #000000; /* pure black background */
+        --bg-gradient-start: #0a0a0a; /* very dark */
+        --text: #ffffff; /* white text */
+        --text-rgb: 255,255,255;
+        --muted: #bfbfbf; /* light neutral */
+        --accent: #2ecc71; /* bright green highlight */
+        --accent-rgb: 46,204,113;
+        --accent-2: #1e8449; /* darker green for subtle accents */
+    }
+    
+    @keyframes gradientBG {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    
+    body { 
+        font-family: 'Montserrat', sans-serif; 
+        color: var(--text);
+        line-height:1.6; 
+        scroll-behavior: smooth;
+        background: linear-gradient(
+            45deg, 
+            var(--bg-dark) 0%,
+            var(--bg-gradient-start) 50%,
+            var(--bg-dark) 100%
+        );
+        background-size: 400% 400%;
+        animation: gradientBG 15s ease infinite;
+    }
+    
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    h1,h2,h3,h4 { font-weight:600; }
+    
+    /* Contenedor y secciones */
+    .container { 
+        max-width: 1200px; 
+        margin: 0 auto; 
+        padding: 60px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .container::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+            circle at center,
+            rgba(var(--accent-rgb),0.03) 0%,
+            rgba(var(--accent-rgb),0) 50%
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+        mix-blend-mode: screen;
+    }
+    
+    section:hover .container::before {
+        opacity: 1;
+    }
+    
+    section { 
+        padding: 120px 0;
+        position: relative;
+        margin-bottom: 100px;
+        backdrop-filter: blur(10px);
+        background: rgba(255,255,255,0.02);
+        border: 1px solid rgba(var(--text-rgb),0.05);
+        border-radius: 16px;
+        box-shadow: 
+            0 4px 30px rgba(0,0,0,0.1),
+            inset 0 0 80px rgba(var(--accent-rgb),0.02);
+    }
+    
+    /* Menú fijo */
+    nav { 
+        position: fixed; 
+        top: 0; 
+        left: 0; 
+        width: 100%; 
+        background: transparent;
+        display: flex; 
+        justify-content: center; 
+        padding: 30px 0; 
+        z-index: 1000;
+        transition: all 0.3s ease;
+    }
+    
+    nav.scrolled {
+        background: rgba(0,0,0,0.95);
+        padding: 15px 0;
+    }
+    
+    nav a { 
+        margin: 0 25px; 
+        font-weight: 400; 
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: color 0.3s ease;
+    }
+    
+    nav a:hover {
+        color: var(--text);
+        text-decoration: none;
+    }
+    
+    /* Header */
+    .page-header { 
+        margin-top: 60px; 
+        text-align: center; 
+        padding: 40px 0; 
+    }
+    .page-header h1 { 
+        font-size: 36px; 
+        margin-bottom: 20px; 
+        color: var(--text);
+    }
+    
+    /* Works sections */
+    .works-section { margin-bottom: 60px; }
+    .works-section h2 { 
+        font-size: 32px; 
+        margin-bottom: 30px; 
+        color: var(--accent); 
+    }
+    
+    /* Ensemble categories */
+    .ensemble-category { margin-bottom: 40px; }
+    .ensemble-category h3 { 
+        font-size: 24px; 
+        margin-bottom: 20px; 
+        color: var(--text); 
+    }
+    
+    /* Work items */
+    .work-list { 
+        display: grid; 
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+        gap: 40px; 
+    }
+    .work-item { 
+        background: rgba(var(--text-rgb), 0.03); 
+        padding: 20px; 
+        border-radius: 8px;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(var(--text-rgb),0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .work-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(var(--accent-rgb), 0.08);
+    }
+    .work-item h4 { 
+        color: var(--accent); 
+        margin-bottom: 10px; 
+    }
+    .work-item p { 
+        color: var(--muted); 
+    }
+    .work-item .ensemble-type { 
+        font-size: 14px; 
+        color: var(--muted); 
+        margin-top: 10px; 
+    }
+    
+    /* Footer */
+    footer { 
+        text-align: center; 
+        padding: 30px 20px; 
+        color: var(--muted); 
+        font-size: 14px; 
+        border-top: 1px solid rgba(var(--text-rgb),0.06);
+    }
+    
+    /* Back to home */
+    .back-home { 
+        position: fixed; 
+        bottom: 20px; 
+        right: 20px; 
+        background: var(--accent); 
+        color: var(--text);
+        padding: 12px 24px; 
+        border-radius: 25px; 
+        font-weight: 500;
+        backdrop-filter: blur(5px);
+        box-shadow: 0 4px 15px rgba(var(--accent-rgb), 0.2);
+        transition: all 0.3s ease;
+    }
+    .back-home:hover { 
+        background: var(--accent-2); 
+        text-decoration: none;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(var(--accent-rgb), 0.3);
+    }
+    
+    /* Animation effects */
+    .works-section {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    
+    .works-section.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .work-item {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      will-change: transform;
+    }
+    
+    .work-item:hover {
+      box-shadow: 0 10px 20px rgba(245, 166, 35, 0.1);
+    }
+    
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Responsive */
+    @media(max-width:600px) {
+      .page-header h1 { font-size: 28px; }
+      .works-section h2 { font-size: 24px; }
+      .ensemble-category h3 { font-size: 20px; }
+      .work-item:hover {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Menú -->
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="index.html#about">Sobre mí</a>
+    <a href="index.html#projects">Proyectos</a>
+    <a href="works.html">My Works</a>
+    <a href="index.html#contact">Contacto</a>
+  </nav>
+
+  <!-- Header -->
+  <header class="page-header container">
+    <h1>My Works</h1>
+    <p>A collection of original compositions and arrangements</p>
+  </header>
+
+  <!-- Original Works Section -->
+  <section id="original-works" class="works-section container">
+    <h2>Original Works</h2>
+    
+    <div class="ensemble-category">
+      <h3>Chamber Music</h3>
+      <div class="work-list">
+        <div class="work-item">
+          <h4>Shadows at Dawn</h4>
+          <p>A contemporary piece exploring the transition between night and day through textural contrasts.</p>
+          <div class="ensemble-type">String Quartet</div>
+        </div>
+        <div class="work-item">
+          <h4>Whispers in the Wind</h4>
+          <p>Atmospheric work focusing on the interplay between woodwinds and subtle percussion.</p>
+          <div class="ensemble-type">Wind Quintet & Percussion</div>
+        </div>
+        <div class="work-item">
+          <h4>Urban Echoes</h4>
+          <p>A modern take on city soundscapes translated into chamber music language.</p>
+          <div class="ensemble-type">Piano Trio</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ensemble-category">
+      <h3>Orchestral</h3>
+      <div class="work-list">
+        <div class="work-item">
+          <h4>Constellations</h4>
+          <p>A symphonic poem depicting various star formations and their mythological stories.</p>
+          <div class="ensemble-type">Symphony Orchestra</div>
+        </div>
+        <div class="work-item">
+          <h4>Mediterranean Sketches</h4>
+          <p>Three-movement work inspired by coastal landscapes and maritime traditions.</p>
+          <div class="ensemble-type">Chamber Orchestra</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ensemble-category">
+      <h3>Solo & Electronic</h3>
+      <div class="work-list">
+        <div class="work-item">
+          <h4>Digital Memories</h4>
+          <p>Mixed media work combining acoustic piano with electronic soundscapes.</p>
+          <div class="ensemble-type">Piano & Electronics</div>
+        </div>
+        <div class="work-item">
+          <h4>Monologues</h4>
+          <p>Series of short pieces exploring extended techniques for solo instruments.</p>
+          <div class="ensemble-type">Various Solo Instruments</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Arrangements Section -->
+  <section id="arrangements" class="works-section container">
+    <h2>Arrangements</h2>
+    
+    <div class="ensemble-category">
+      <h3>Orchestra</h3>
+      <div class="work-list">
+        <div class="work-item">
+          <h4>Folk Suite No. 1</h4>
+          <p>Collection of traditional Spanish melodies arranged for full orchestra.</p>
+          <div class="ensemble-type">Symphony Orchestra</div>
+        </div>
+        <div class="work-item">
+          <h4>Jazz Standards Collection</h4>
+          <p>Classic jazz repertoire reimagined for chamber orchestra.</p>
+          <div class="ensemble-type">Chamber Orchestra</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ensemble-category">
+      <h3>Chamber Ensembles</h3>
+      <div class="work-list">
+        <div class="work-item">
+          <h4>Contemporary Pop Selections</h4>
+          <p>Modern pop songs arranged for various chamber configurations.</p>
+          <div class="ensemble-type">Various Chamber Groups</div>
+        </div>
+        <div class="work-item">
+          <h4>Film Music Suite</h4>
+          <p>Collection of iconic film themes adapted for string quartet.</p>
+          <div class="ensemble-type">String Quartet</div>
+        </div>
+        <div class="work-item">
+          <h4>World Music Miniatures</h4>
+          <p>Traditional melodies from different cultures arranged for wind ensemble.</p>
+          <div class="ensemble-type">Wind Ensemble</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <a href="index.html" class="back-home">Back to Home</a>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Ezequiel Navarrete – Music for Film & Media
+  </footer>
+
+  <script>
+    // Immediately reveal all sections on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.works-section').forEach(section => {
+        section.classList.add('revealed');
+      });
+    });
+
+    // Reveal animations for sections on scroll
+    window.addEventListener('scroll', () => {
+      const sections = document.querySelectorAll('.works-section');
+      sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        const isVisible = rect.top <= window.innerHeight * 0.75;
+        
+        if (isVisible && !section.classList.contains('revealed')) {
+          section.classList.add('revealed');
+        }
+      });
+
+      // Parallax for work items
+      const workItems = document.querySelectorAll('.work-item');
+      workItems.forEach(item => {
+        const rect = item.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          const scrollPercent = (window.innerHeight - rect.top) / window.innerHeight;
+          item.style.transform = `translateY(${scrollPercent * 20}px)`;
+        }
+      });
+    });
+
+    // Add hover effect for work items
+    const workItems = document.querySelectorAll('.work-item');
+    workItems.forEach(item => {
+      item.addEventListener('mousemove', (e) => {
+        const rect = item.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        const xPercent = x / rect.width - 0.5;
+        const yPercent = y / rect.height - 0.5;
+        
+        item.style.transform = `
+          perspective(1000px)
+          rotateX(${yPercent * -5}deg)
+          rotateY(${xPercent * 5}deg)
+          translateZ(10px)
+        `;
+      });
+      
+      item.addEventListener('mouseleave', () => {
+        item.style.transform = 'none';
+        item.style.transition = 'transform 0.5s ease';
+      });
+    });
+  </script>
+</body>
+</html>

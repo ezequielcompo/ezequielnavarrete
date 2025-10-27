@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ezequiel Navarrete – Composer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  <!-- Facebook SDK -->
+  <div id="fb-root"></div>
+  <script async defer crossorigin="anonymous" 
+    src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v18.0" 
+    nonce="random_nonce">
+  </script>
+  <style>
+  /* Reset y tipografía */
+  * { margin:0; padding:0; box-sizing:border-box; }
+    
+  /* Organic color palette (earthy / natural tones) */
+  :root{
+    /* Black & white base with green highlights */
+    --bg-dark: #0b1118; /* pure black background */
+    --bg-gradient-start: #0a0a0a; /* very dark */
+    --text: #E6EDF2; /* white text */
+    --text-rgb: 255,255,255;
+    --muted: #bfbfbf; /* light neutral */
+    --accent: #ffffff; /* bright green highlight */
+    --accent-rgb: 46,204,113;
+    --accent-2: #9B51E0; /* darker green for subtle accents */
+  }
+
+  body { 
+    font-family: 'Montserrat', sans-serif; 
+    color:var(--text); 
+    line-height:1.6; 
+    scroll-behavior: smooth;
+    background: var(--bg-dark);
+  }
+
+    /* Hero Styles */
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        padding: 3rem;
+        background: rgba(0,0,0,0.6);
+        border-radius: 8px;
+        backdrop-filter: blur(10px);
+  border: 1px solid rgba(var(--text-rgb),0.08);
+        max-width: 800px;
+        margin: 0 20px;
+    }
+    
+    .hero-content h1 {
+        font-size: 4rem;
+        margin-bottom: 1.5rem;
+        letter-spacing: 2px;
+        font-weight: 600;
+    }
+    
+    .hero-content p {
+        font-size: 1.5rem;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto;
+        font-weight: 300;
+        letter-spacing: 1px;
+    }
+    
+    @media (max-width: 768px) {
+        #home {
+            height: 80vh;
+            min-height: 450px;
+        }
+        .hero-content {
+            padding: 2rem;
+        }
+        .hero-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+        }
+    }
+    
+  a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    h1,h2,h3,h4 { font-weight:600; }
+    
+    /* Contenedor y secciones */
+    .container { 
+        max-width: 1200px; 
+        margin: 0 auto; 
+        padding: 60px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .container::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+            circle at center,
+            rgba(var(--accent-rgb),0.03) 0%,
+            rgba(var(--accent-rgb),0) 50%
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+        mix-blend-mode: screen;
+    }
+    
+    section:hover .container::before {
+        opacity: 1;
+    }    section { 
+        padding: 120px 0;
+        position: relative;
+        margin-bottom: 100px;
+        backdrop-filter: blur(10px);
+        background: rgba(255,255,255,0.02);
+        border: 1px solid rgba(var(--text-rgb),0.05);
+        border-radius: 16px;
+        box-shadow: 
+            0 4px 30px rgba(0,0,0,0.1),
+            inset 0 0 80px rgba(var(--accent-rgb),0.02);
+    }
+    
+    section:not(#home):not(#sponsors) {
+        margin-top: 100px;
+        position: relative;
+    }    section:not(#home):not(#sponsors)::before {
+        content: '';
+        position: absolute;
+  top: -60px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(var(--accent-rgb), 0.45),
+      transparent
+    );
+    }
+    
+    .section-heading {
+        text-align: center;
+  margin-bottom: 80px;
+    }
+    
+    .section-heading h2 {
+        font-size: 2.5rem;
+        font-weight: 300;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        color: var(--accent);
+  margin-bottom: 30px;
+    }
+    
+    /* Menú fijo */
+    nav { 
+        position: fixed; 
+        top: 0; 
+        left: 0; 
+        width: 100%; 
+        background: transparent; 
+        display: flex; 
+        justify-content: center; 
+        padding: 30px 0; 
+        z-index: 1000;
+        transition: all 0.3s ease;
+    }
+    
+  nav.scrolled {
+    background: rgba(0,0,0,0.95);
+    padding: 15px 0;
+  }
+    
+    nav a { 
+        margin: 0 25px; 
+        font-weight: 400; 
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: color 0.3s ease;
+    }
+    
+    nav a:hover {
+    color: var(--text);
+        text-decoration: none;
+    }
+    
+    /* Hero animations */
+    
+    /* Hero / Inicio con imagen de fondo */
+#home { 
+        position: relative; 
+        height: 100vh;
+        display: flex; 
+        justify-content: center; 
+        align-items: center; 
+        text-align: center; 
+        color: var(--text); 
+        overflow: hidden;
+        background: url('./images/studio.jpg') center center;
+        background-size: cover;
+        z-index: 0;
+        backdrop-filter: none;
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    #home::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(to bottom,
+            rgba(0,0,0,0.7) 0%,
+            rgba(0,0,0,0.5) 50%,
+            rgba(0,0,0,0.8) 100%
+        );
+        z-index: 1;
+    }    .hero-content {
+        position: relative;
+        z-index: 2;
+        padding: 40px;
+        background: rgba(0,0,0,0.4);
+        border-radius: 8px;
+        backdrop-filter: blur(10px);
+        animation: fadeIn 1s ease forwards;
+    }
+    
+    .hero-content h1 {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+    }
+    
+    .hero-content p {
+        font-size: 1.5rem;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto;
+        font-weight: 300;
+    }
+    
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .hero-content h1 {
+            font-size: 2.5rem;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+        }
+    }
+
+    /* Neon glow animations */
+  @keyframes neonBorder {
+    0%, 100% {
+      border-color: rgba(var(--accent-rgb),0.4);
+      box-shadow: 
+        0 0 10px rgba(var(--accent-rgb),0.18),
+        0 0 20px rgba(var(--accent-rgb),0.12),
+        0 0 30px rgba(var(--accent-rgb),0.08),
+        inset 0 0 10px rgba(var(--accent-rgb),0.06);
+    }
+    50% {
+      border-color: rgba(var(--accent-rgb),0.6);
+      box-shadow: 
+        0 0 15px rgba(var(--accent-rgb),0.28),
+        0 0 25px rgba(var(--accent-rgb),0.18),
+        0 0 35px rgba(var(--accent-rgb),0.12),
+        inset 0 0 15px rgba(var(--accent-rgb),0.12);
+    }
+  }
+    
+    /* Recent Works section */
+    #recent-works {
+        text-align: center;
+        position: relative;
+        z-index: 1;
+    }
+
+  #featured-works h2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: var(--accent);
+  }
+
+  /* Works Grid styles */
+
+    /* Improve slide transitions */
+    .slide {
+        transform: scale(0.95);
+        transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+    }
+
+    .slide.active {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    .slide:nth-child(1) { animation: slideshow 25s infinite 0s; }
+    .slide:nth-child(2) { animation: slideshow 25s infinite 5s; }
+    .slide:nth-child(3) { animation: slideshow 25s infinite 10s; }
+    .slide:nth-child(4) { animation: slideshow 25s infinite 15s; }
+    .slide:nth-child(5) { animation: slideshow 25s infinite 20s; }
+    
+
+    
+    /* Hero content wrapper */
+#home > div:not(.slideshow) {
+        position: relative;
+        z-index: 2;
+        background: rgba(0,0,0,0.3);
+        padding: 3rem 4rem;
+        border-radius: 1.5rem;
+        backdrop-filter: blur(5px);
+        margin: auto;
+        width: fit-content;
+        min-width: min(80%, 800px);
+        max-width: 90%;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }  #home > div h1 {
+        font-size: 4rem;
+        margin-bottom: 1.5rem;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+        font-weight: 600;
+    color: var(--text);
+    }
+
+  #home > div p {
+        font-size: 1.4rem;
+        opacity: 0.9;
+        letter-spacing: 0.03em;
+    text-shadow: 0 0 10px rgba(var(--accent-rgb),0.25);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        #home > div:not(.slideshow) {
+            padding: 2rem 3rem;
+        }
+        
+        #home > div h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        #home > div p {
+            font-size: 1.1rem;
+        }
+    }
+
+    @media (max-height: 600px) {
+        #home > div:not(.slideshow) {
+            padding: 1.5rem 2.5rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        #home > div:not(.slideshow) {
+            padding: 1.5rem;
+            min-width: 90%;
+        }
+        
+        #home > div:not(.slideshow) h1 {
+            font-size: 2.5rem;
+        }
+        
+        #home > div:not(.slideshow) p {
+            font-size: 1.1rem;
+        }
+    }
+    #home > div { position:relative; z-index:2; }
+    #home h1 { font-size:48px; margin-bottom:20px; }
+  #home p { font-size:20px; color:var(--muted); max-width:600px; }
+    
+    /* Sobre mí */
+  #about h2 { font-size:32px; margin-bottom:20px; }
+  #about p { margin-bottom:15px; color:var(--muted); }
+    
+    /* Proyectos */
+    #projects h2 { font-size:32px; margin-bottom:30px; text-align:center; }
+  .project-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:40px; }
+  .project { background: rgba(var(--text-rgb), 0.03); padding:20px; border-radius:8px; }
+  .project h3 { margin-bottom:10px; color:var(--accent); }
+  .project p { color:var(--muted); }
+    
+    /* Contacto */
+    #contact h2 { font-size:32px; margin-bottom:20px; text-align:center; }
+    #contact form { max-width:500px; margin:0 auto; display:flex; flex-direction:column; gap:15px; }
+    input,textarea { padding:10px; border-radius:6px; border:none; }
+    textarea { resize:none; height:120px; }
+  button { background:var(--accent); border:none; padding:12px; border-radius:6px; font-weight:600; cursor:pointer; color:var(--text); }
+    
+    /* Works Grid styles */
+    .works-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        margin: 0 auto;
+    }
+    
+    .work-item {
+        position: relative;
+        height: 400px;
+        background-size: cover;
+        background-position: center;
+        overflow: hidden;
+    }
+    
+    .work-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 30px;
+        background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+        transform: translateY(100%);
+        transition: transform 0.3s ease;
+    }
+    
+    .work-item:hover .work-overlay {
+        transform: translateY(0);
+    }
+    
+  .work-overlay h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: var(--accent);
+  }
+    
+    .work-overlay p {
+        font-size: 0.9rem;
+        opacity: 0.8;
+    }
+    
+    @media (max-width: 768px) {
+        .works-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .work-item {
+            height: 300px;
+        }
+    }
+    
+    /* Sponsors Section */
+#sponsors {
+        padding: 50px 0;
+        text-align: center;
+        background: rgba(255,255,255,0.01);
+        overflow: hidden;
+        position: relative;
+        margin-top: 40px;
+        border: 1px solid rgba(var(--accent-rgb), 0.08);
+        border-radius: 16px;
+        backdrop-filter: blur(10px);
+        box-shadow: 
+            0 4px 30px rgba(0,0,0,0.1),
+            inset 0 0 60px rgba(var(--accent-rgb),0.015);
+    }    #sponsors::before,
+    #sponsors::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        width: 200px;
+        height: 100%;
+        z-index: 2;
+    }
+
+  #sponsors::before {
+    left: 0;
+    background: linear-gradient(to right, var(--bg-dark), transparent);
+  }
+
+  #sponsors::after {
+    right: 0;
+    background: linear-gradient(to left, var(--bg-dark), transparent);
+  }
+
+  #sponsors h2 {
+    font-size: 32px;
+    margin-bottom: 50px;
+    color: var(--accent);
+    position: relative;
+    z-index: 3;
+  }
+
+    .sponsors-carousel {
+        display: flex;
+        width: max-content;
+        gap: 80px;
+        animation: scroll 30s linear infinite;
+        padding: 30px;
+    }
+
+    .sponsors-carousel:hover {
+        animation-play-state: paused;
+    }
+
+    .logos-slide {
+        display: flex;
+        align-items: center;
+        gap: 80px;
+        padding-right: 80px; /* Ensures consistent spacing between sets */
+    }
+
+    .logos-slide img {
+        height: 80px;
+        width: auto;
+        object-fit: contain;
+        filter: grayscale(100%) brightness(150%);
+        transition: filter 0.3s ease;
+        flex-shrink: 0; /* Prevents image compression */
+    }
+
+    .logos-slide img:hover {
+        filter: grayscale(0%) brightness(100%);
+    }
+
+    @keyframes scroll {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(calc(-100% / 2));
+        }
+    }
+
+    @media (max-width: 768px) {
+        #sponsors::before,
+        #sponsors::after {
+            width: 100px;
+        }
+        
+        .logos-slide img {
+            height: 60px;
+        }
+        
+        .logos-slide {
+            gap: 40px; /* Increased mobile gap */
+            padding: 20px;
+        }
+    }
+
+    /* Footer */
+  footer { 
+    text-align: center; 
+    padding: 30px 20px; 
+    color: var(--muted); 
+    font-size: 14px; 
+    border-top: 1px solid rgba(var(--text-rgb),0.06);
+  }
+    
+    /* Animation effects */
+    section:not(#home) {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    
+    section:not(#home).revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .project {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      will-change: transform;
+    }
+    
+    .project:hover {
+      box-shadow: 0 10px 20px rgba(var(--accent-rgb), 0.08);
+    }
+    
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Responsive */
+    @media(max-width:600px){ 
+      #home h1 { font-size:36px; } 
+      #home p { font-size:18px; }
+      .project:hover {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Menú -->
+  <nav>
+    <a href="#home">Inicio</a>
+    <a href="#about">Sobre mí</a>
+    <a href="#projects">Proyectos</a>
+    <a href="works.html">My Works</a>
+    <a href="#contact">Contacto</a>
+  </nav>
+
+  <!-- Inicio / Hero -->
+  <section id="home">
+    <div class="hero-content">
+      <h1>Ezequiel Navarrete</h1>
+      <p>Music for Film, Animation & Contemporary Projects</p>
+    </div>
+  </section>
+
+  <!-- Recent Works -->
+  <section id="recent-works" class="container">
+    <div class="section-heading">
+      <h2>Recent Works</h2>
+    </div>
+    <div class="works-grid">
+      <div class="work-item" style="background-image: url('images/slide1.jpg')">
+        <div class="work-overlay">
+          <h3>Project Title 1</h3>
+          <p>Film Score, 2025</p>
+        </div>
+      </div>
+      <div class="work-item" style="background-image: url('images/slide2.jpg')">
+        <div class="work-overlay">
+          <h3>Project Title 2</h3>
+          <p>Animation Score, 2024</p>
+        </div>
+      </div>
+      <div class="work-item" style="background-image: url('images/slide3.jpg')">
+        <div class="work-overlay">
+          <h3>Project Title 3</h3>
+          <p>Contemporary Project, 2024</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre mí -->
+  <section id="about" class="container">
+    <h2>Sobre mí</h2>
+    <p>Ezequiel Navarrete es compositor y arreglista formado en el Real Conservatorio Superior de Música de Madrid y especializado en música para cine en el Conservatorium van Amsterdam.</p>
+    <p>Su trabajo combina sensibilidad narrativa y un enfoque contemporáneo del sonido, fruto de sus colaboraciones con la Netherlands Film Academy y Lightbox Academy, donde compuso la banda sonora del corto <em>Franceska</em>.</p>
+    <p>Actualmente compagina la composición con la docencia en el Conservatorio Profesional de Música de El Ejido.</p>
+  </section>
+
+  <!-- Featured Work -->
+  <section id="featured-work" class="container">
+    <h2>Featured Work</h2>
+    <div class="project">
+      <h3>Featured Composition</h3>
+      <p>A randomly selected work will appear here.</p>
+      <a href="works.html" class="featured-link">View All Works →</a>
+    </div>
+  </section>
+
+  <!-- Proyectos -->
+  <section id="projects" class="container">
+    <h2>Proyectos</h2>
+    <div class="project-list">
+      <div class="project">
+        <h3>Franceska</h3>
+        <p>Colaboración con Lightbox Academy – Banda sonora de cortometraje.</p>
+      </div>
+      <div class="project">
+        <h3>Ballet of Service</h3>
+        <p>Proyecto colaborativo con Netherlands Film Academy.</p>
+      </div>
+      <div class="project">
+        <h3>Donnie Mountain</h3>
+        <p>Banda sonora para cortometraje producido por Netherlands Film Academy.</p>
+      </div>
+      <div class="project">
+        <h3>Nena's Dance</h3>
+        <p>Composición y arreglos para proyecto cinematográfico.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contact" class="container">
+    <h2>Contacto</h2>
+    <form action="mailto:ezequielcompo@gmail.com" method="post" enctype="text/plain">
+      <input type="text" name="name" placeholder="Nombre" required>
+      <input type="email" name="email" placeholder="Correo" required>
+      <textarea name="message" placeholder="Mensaje" required></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <!-- Sponsors Section -->
+  <section id="sponsors">
+    <h2>Partners & Collaborators</h2>
+    <div class="sponsors-carousel">
+      <div class="logos-slide">
+        <img src="images/sponsor_1.jpg" alt="Sponsor 1">
+        <img src="images/sponsor_2.png" alt="Sponsor 2">
+        <img src="images/sponsor_3.png" alt="Sponsor 3">
+        <img src="images/sponsor_4.png" alt="Sponsor 4">
+      </div>
+      <!-- Duplicate for seamless loop -->
+      <div class="logos-slide">
+        <img src="images/sponsor_1.jpg" alt="Sponsor 1">
+        <img src="images/sponsor_2.png" alt="Sponsor 2">
+        <img src="images/sponsor_3.png" alt="Sponsor 3">
+        <img src="images/sponsor_4.png" alt="Sponsor 4">
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Ezequiel Navarrete – Music for Film & Media
+  </footer>
+
+  <script>
+    // Parallax effect for sections
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      
+      // Parallax effect for hero section
+      const homeSection = document.querySelector('#home > div');
+      if (homeSection) {
+        homeSection.style.transform = `translateY(${scrolled * 0.4}px)`;
+      }
+
+      // Reveal animations for sections
+      const sections = document.querySelectorAll('section:not(#home)');
+      sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        const isVisible = rect.top <= window.innerHeight * 0.75;
+        
+        if (isVisible && !section.classList.contains('revealed')) {
+          section.classList.add('revealed');
+        }
+      });
+
+      // Parallax for project cards
+      const projects = document.querySelectorAll('.project');
+      projects.forEach(project => {
+        const rect = project.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          const scrollPercent = (window.innerHeight - rect.top) / window.innerHeight;
+          project.style.transform = `translateY(${scrollPercent * 20}px)`;
+        }
+      });
+    });
+
+    // Add hover effect for projects
+    const projects = document.querySelectorAll('.project');
+    projects.forEach(project => {
+      project.addEventListener('mousemove', (e) => {
+        const rect = project.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        const xPercent = x / rect.width - 0.5;
+        const yPercent = y / rect.height - 0.5;
+        
+        project.style.transform = `
+          perspective(1000px)
+          rotateX(${yPercent * -5}deg)
+          rotateY(${xPercent * 5}deg)
+          translateZ(10px)
+        `;
+      });
+      
+      project.addEventListener('mouseleave', () => {
+        project.style.transform = 'none';
+        project.style.transition = 'transform 0.5s ease';
+      });
+    });
+  </script>
+  <script>
+    // Navigation scroll effect
+    window.addEventListener('scroll', function() {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+  </script>
+  </body>
+</html>
